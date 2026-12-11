@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 392" width="800" height="392" role="img" aria-label="测速结果怎么看：先看丢包，再看延迟，最后看下载速度" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif">
+<rect width="800" height="392" fill="#ffffff"/>
+<text x="24" y="40" font-size="20" font-weight="700" fill="#1f2328">测速结果怎么看：先看丢包，再看延迟，最后看下载速度</text>
+<text x="24" y="78" font-size="15" font-weight="700" fill="#1f2328">延迟（毫秒）</text>
+<rect x="24.0" y="92" width="150.4" height="40" fill="#dafbe1" stroke="#ffffff" stroke-width="2"/>
+<text x="99.2" y="118" font-size="15" font-weight="700" fill="#1a7f37" text-anchor="middle">很好</text>
+<rect x="174.4" y="92" width="150.4" height="40" fill="#ddf4ff" stroke="#ffffff" stroke-width="2"/>
+<text x="249.6" y="118" font-size="15" font-weight="700" fill="#0969da" text-anchor="middle">不错</text>
+<rect x="324.8" y="92" width="188.0" height="40" fill="#fff8c5" stroke="#ffffff" stroke-width="2"/>
+<text x="418.8" y="118" font-size="15" font-weight="700" fill="#9a6700" text-anchor="middle">一般</text>
+<rect x="512.8" y="92" width="263.2" height="40" fill="#ffebe9" stroke="#ffffff" stroke-width="2"/>
+<text x="644.4" y="118" font-size="15" font-weight="700" fill="#cf222e" text-anchor="middle">偏慢</text>
+<text x="24" y="150" font-size="12" fill="#59636e">0</text>
+<text x="174.4" y="150" font-size="12" fill="#59636e" text-anchor="middle">80</text>
+<text x="324.8" y="150" font-size="12" fill="#59636e" text-anchor="middle">160</text>
+<text x="512.8" y="150" font-size="12" fill="#59636e" text-anchor="middle">260</text>
+<text x="776" y="150" font-size="12" fill="#59636e" text-anchor="end">400+</text>
+<text x="24" y="178" font-size="14" fill="#59636e">离大陆近的机房（东京、首尔、硅谷、洛杉矶）晚上三网平均在 120～300 毫秒，按运营商差很多。</text>
+<rect x="24" y="196" width="240" height="172" rx="8" fill="#f6f8fa" stroke="#d1d9e0"/>
+<rect x="24" y="206" width="3" height="152" fill="#cf222e"/>
+<text x="42" y="230" font-size="18" font-weight="700" fill="#1f2328">丢包</text>
+<text x="42" y="267" font-size="14" fill="#1f2328">· 0% 正常</text>
+<text x="42" y="301" font-size="14" fill="#1f2328">· 有丢包：晚上再测一次</text>
+<text x="42" y="335" font-size="14" fill="#1f2328">· 经常超过 20%：换机房</text>
+<rect x="280" y="196" width="240" height="172" rx="8" fill="#f6f8fa" stroke="#d1d9e0"/>
+<rect x="280" y="206" width="3" height="152" fill="#0969da"/>
+<text x="298" y="230" font-size="18" font-weight="700" fill="#1f2328">延迟</text>
+<text x="298" y="267" font-size="14" fill="#1f2328">· 同一机房三家运营商差很多</text>
+<text x="298" y="301" font-size="14" fill="#1f2328">· 按自己的运营商选</text>
+<text x="298" y="335" font-size="14" fill="#1f2328">· 白天、晚上各测一次</text>
+<rect x="536" y="196" width="240" height="172" rx="8" fill="#f6f8fa" stroke="#d1d9e0"/>
+<rect x="536" y="206" width="3" height="152" fill="#1a7f37"/>
+<text x="554" y="230" font-size="18" font-weight="700" fill="#1f2328">下载速度</text>
+<text x="554" y="267" font-size="14" fill="#1f2328">· 几十 Mbps 以上：线路通畅</text>
+<text x="554" y="301" font-size="14" fill="#1f2328">· 只有几 Mbps：晚高峰拥堵</text>
+<text x="554" y="335" font-size="14" fill="#1f2328">· 用 -d 参数测 10 秒</text>
+</svg>
