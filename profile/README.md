@@ -1,36 +1,36 @@
 # Vultr测速：各机房测速地址和一键测延迟脚本，Vultr机房怎么选
 
-Vultr测速就是从你自己的网络去 ping 各机房的测速地址，再下载一个测试文件，看延迟、丢包和下载速度。Vultr 一共 33 个机房，每个都有公开的测速域名；下面的 Vultr VPS 测速脚本一条命令把它们挨个测一遍，按延迟排好序。按全国三网的测试，**联通到东京最快（约 121 毫秒），电信到硅谷最快（约 179 毫秒），移动到首尔最快（约 166 毫秒）**；这几个机房都能开最便宜的 [普通型 1 核 1 GB，每月 $5](https://www.vultr.com/?ref=8985760)。
+**Vultr测速按宽带看：联通到东京最快（约 121 毫秒），电信到硅谷最快（约 179 毫秒），移动到首尔最快（约 166 毫秒）。** 这是全国约 280 个电信、联通、移动测试点晚上 9 点前后测的平均值。Vultr测速就是从你自己的网络去 ping 各机房的测速地址，再下载一个测试文件，看延迟、丢包和下载速度。Vultr 一共 33 个机房，每个都有公开的测速域名；下面的 Vultr VPS 测速脚本一条命令把它们挨个测一遍，按延迟排好序。这几个机房都能开性价比优先的 [普通型 1 核 2 GB，每月 $10](https://www.vultr.com/?ref=8985760)，只想先测线路选价格优先的 1 核 1 GB，每月 $5。
 
 **目录**：[**在售方案和价格**](#vultr-在售方案和价格) · [测速脚本](#一键测速脚本一条命令测全部机房) · [各机房测速地址](#vultr-各机房测速地址) · [结果怎么看](#测速结果怎么看) · [Vultr机房怎么选](#vultr机房怎么选) · [测自己的服务器](#买了以后测自己的服务器) · [常见问题](#常见问题)
 
 ## Vultr 在售方案和价格
 
-Vultr 按小时计费，$5 的方案约 $0.007 一小时，开一台测一个小时再删掉，花不到 1 美分。下面三款在东京、大阪、首尔、新加坡、洛杉矶、硅谷、西雅图都能开，按用途选一款：
+**Vultr 按小时计费，开一台 $5 的方案测一个小时再删掉，花不到 1 美分。** 下面三款在东京、大阪、首尔、新加坡、洛杉矶、硅谷、西雅图都能开：
+
+> [!TIP]
+> **拿不准就选性价比优先的 1 核 2 GB：每月 $10，2 GB 内存装宝塔、WordPress 够用，建站、长期用都合适。** 只想先测线路，选价格优先的 1 核 1 GB，测完删掉；几个网站、程序放一台，选配置优先的 2 核 4 GB。机房按宽带选：联通开东京，电信开硅谷，移动开首尔。
 
 <!-- 推荐方案三款表：由 businesses/vultr/github/cards.py 生成，改内容改 cards.json -->
 <table>
 <thead>
-<tr><th width="400" align="center">只想先测线路、练手</th><th width="400" align="center">建站、长期用 · 推荐</th><th width="400" align="center">几个网站、程序放一台</th></tr>
+<tr><th width="400" align="center">价格优先</th><th width="400" align="center">⭐ 性价比优先 · 推荐</th><th width="400" align="center">配置优先</th></tr>
 </thead>
 <tbody>
 <tr><td align="center">普通型 1 核 1 GB</td><td align="center"><b>普通型 1 核 2 GB</b></td><td align="center">普通型 2 核 4 GB</td></tr>
 <tr><td align="center">$5&nbsp;/&nbsp;月</td><td align="center"><b>$10&nbsp;/&nbsp;月</b></td><td align="center">$20&nbsp;/&nbsp;月</td></tr>
-<tr><td align="center">1 GB 内存 · 25 GB SSD</td><td align="center">2 GB 内存 · 55 GB SSD</td><td align="center">4 GB 内存 · 80 GB SSD</td></tr>
-<tr><td align="center">每月 1 TB 流量</td><td align="center">每月 2 TB 流量</td><td align="center">每月 3 TB 流量</td></tr>
-<tr><td align="center">按小时计费，测完就删</td><td align="center">装宝塔、WordPress 够用</td><td align="center">数据库、网站更宽裕</td></tr>
-<tr><td align="center"><a href="https://www.vultr.com/?ref=8985760">注册开通</a></td><td align="center"><a href="https://www.vultr.com/?ref=8985760">注册开通</a></td><td align="center"><a href="https://www.vultr.com/?ref=8985760">注册开通</a></td></tr>
+<tr><td align="center">1 GB 内存 · 25 GB SSD</td><td align="center"><b>2 GB 内存 · 55 GB SSD</b></td><td align="center">4 GB 内存 · 80 GB SSD</td></tr>
+<tr><td align="center">每月 1 TB 流量</td><td align="center"><b>每月 2 TB 流量</b></td><td align="center">每月 3 TB 流量</td></tr>
+<tr><td align="center">测线路、练手，测完就删</td><td align="center"><b>装宝塔、WordPress 够用</b></td><td align="center">几个网站、程序放一台</td></tr>
+<tr><td align="center"><a href="https://www.vultr.com/?ref=8985760">注册开通</a></td><td align="center"><b><a href="https://www.vultr.com/?ref=8985760">👉 注册开通</a></b></td><td align="center"><a href="https://www.vultr.com/?ref=8985760">注册开通</a></td></tr>
 </tbody>
 </table>
 
 价格以 Vultr 购买页为准，圣保罗机房贵一半。关机也照样计费，不用了要删除（Destroy）才停止扣费。要高频、GPU 这类配置，[用新用户 $300 试用赠金注册](https://www.vultr.com/?ref=9644905-9J)，在控制台里能看到全部在售方案；赠金最长 30 天有效。
 
-> [!TIP]
-> 拿不准选哪个：建站、长期用选 1 核 2 GB；只想先测线路，选 1 核 1 GB，测完删掉。机房按宽带选，联通开东京，电信开硅谷，移动开首尔。
-
 ## 一键测速脚本：一条命令测全部机房
 
-脚本和测速地址清单放在这个组织的仓库 **[vultr-vps-speedtest](https://github.com/vultr-speedtest/vultr-vps-speedtest)** 里。这是一个 Vultr VPS 测速脚本：一条命令 ping 完全部 33 个机房，按延迟从低到高排好，加 `-d` 还能测下载速度。只用系统自带的 `ping` 和 `curl`，不安装任何东西，不改系统设置；Linux、macOS 直接跑，Windows 用 WSL。
+**一条命令测完全部 33 个机房，按延迟从低到高排好，加 `-d` 还能测下载速度。** 脚本和测速地址清单放在这个组织的仓库 **[vultr-vps-speedtest](https://github.com/vultr-speedtest/vultr-vps-speedtest)** 里，这是一个 Vultr VPS 测速脚本，只用系统自带的 `ping` 和 `curl`，不安装任何东西，不改系统设置；Linux、macOS 直接跑，Windows 用 WSL。
 
 ```bash
 git clone https://github.com/vultr-speedtest/vultr-vps-speedtest.git
@@ -58,7 +58,7 @@ bash vultr-speedtest.sh -q -d
 跑完会按延迟从低到高列出每个机房的平均延迟、丢包率和一句评价（很好、不错、一般、偏慢、丢包多），加 `-d` 再列出延迟最低的 3 个机房的下载速度。同一个机房白天、晚上能差很多，**白天、晚上各测一次，以下载速度为准**。
 
 <details>
-<summary>下面是云服务器上的测试结果（全部 33 个机房，每个 ping 20 次，点开看）</summary>
+<summary>下面是大陆一台云服务器上跑的结果（全部 33 个机房，每个 ping 20 次，点开看）</summary>
 
 ```text
 按延迟从低到高：
@@ -97,11 +97,13 @@ bash vultr-speedtest.sh -q -d
   398.036 ms  丢包    0%  偏慢  约翰内斯堡（非洲）
 ```
 
+这台云服务器走的是数据中心的线路：到首尔丢包 50%，到大阪 375 毫秒，和全国三网测试点的结果（移动到首尔约 166 毫秒，三家到大阪 206～229 毫秒）差得很远。同一个机房换一个网络能差这么多，所以要用自己的网络测。
+
 </details>
 
 ## Vultr 各机房测速地址
 
-Vultr 在每个机房放了一个公开的测速域名，能 ping，也能下载测试文件：`https://测速域名/vultr.com.100MB.bin`，下表标了 1GB 的还有 `vultr.com.1000MB.bin`。33 个地址逐个核对过能打开，也写在仓库的 [`targets.txt`](https://github.com/vultr-speedtest/vultr-vps-speedtest/blob/main/targets.txt) 里，脚本就是按它测的。
+**Vultr 每个机房都有一个公开的测速域名，能 ping，也能下载测试文件。** 测试文件的地址是测速域名后面加 `/vultr.com.100MB.bin`，下表标了 1GB 的还有 `vultr.com.1000MB.bin`。33 个地址逐个核对过能打开，也写在仓库的 [`targets.txt`](https://github.com/vultr-speedtest/vultr-vps-speedtest/blob/main/targets.txt) 里，脚本就是按它测的。
 
 <table>
 <thead>
@@ -153,7 +155,7 @@ ping -c 20 hnd-jp-ping.vultr.com   # macOS、Linux
 
 ## 测速结果怎么看
 
-先看丢包，再看延迟，最后看下载速度。
+**先看丢包，再看延迟，最后看下载速度：丢包常超过 20% 就换机房，延迟在 160 毫秒以内用着顺手。**
 
 <img src="images/how-to-read-results.svg" alt="Vultr 测速结果怎么看：延迟分档和丢包、延迟、下载速度三项的看法" width="100%">
 
@@ -179,7 +181,7 @@ ping -c 20 hnd-jp-ping.vultr.com   # macOS、Linux
 
 ## Vultr机房怎么选
 
-按自己的宽带选：**联通选东京，电信选硅谷，移动选首尔**（东京和首尔对移动几乎一样快）。访客三家都有的，选东京，三网平均约 164 毫秒，在 7 个机房里最低。新加坡三家都偏慢，访客在东南亚再选它。
+**按自己的宽带选：联通选东京，电信选硅谷，移动选首尔；访客三家都有的选东京。** 东京和首尔对移动几乎一样快。东京三网平均约 164 毫秒，在 7 个机房里最低。新加坡三家都偏慢，访客在东南亚再选它。
 
 <img src="images/choose-by-carrier.svg" alt="Vultr机房怎么选：电信、联通、移动用户各自延迟最低的机房" width="100%">
 
@@ -213,7 +215,7 @@ ping -c 20 hnd-jp-ping.vultr.com   # macOS、Linux
 
 ## 买了以后测自己的服务器
 
-测速地址和你开的服务器在同一个机房，但不一定是同一段 IP、同一条线路，买了以后要再测一次自己那台：
+**买了以后要再测一次自己那台服务器：它和测速地址在同一个机房，但不一定是同一段 IP、同一条线路。**
 
 ```bash
 bash vultr-speedtest.sh 你的服务器IP
@@ -233,22 +235,22 @@ mtr -rwnz -c 20 你家宽带的IP
 
 ### 测速地址 ping 不通，是机房有问题吗？
 
-不一定。有的网络会挡 ping，晚高峰 ping 包也常被丢掉。在浏览器里打开 `https://测速域名/vultr.com.100MB.bin`，能下载就说明这条线是通的。只有你这里不通、别的网络都通，才是你这条线路的问题。
+**不一定，多半是你这边的网络挡了 ping。** 晚高峰 ping 包也常被丢掉。在浏览器里打开测速域名后面加 `/vultr.com.100MB.bin` 的地址，能下载就说明这条线是通的。只有你这里不通、别的网络都通，才是你这条线路的问题。
 
 ### 我开的服务器为什么比测速地址慢？
 
-同一个机房里 IP 段不同，走的线路也可能不同。用脚本测一下自己的 IP，再和同机房的测速地址比；差得多，可以在同一个机房新开一台换个 IP 再测，留下快的那台，删掉另一台。自己的 IP ping 不通的排查和换 IP 的步骤见 [Vultr IP ping 不通怎么办](https://www.vultr-cn.com/huanip/?f=gh-speed)。
+**同一个机房里 IP 段不同，走的线路也可能不同。** 用脚本测一下自己的 IP，再和同机房的测速地址比；差得多，可以在同一个机房新开一台换个 IP 再测，留下快的那台，删掉另一台。自己的 IP ping 不通的排查和换 IP 的步骤见 [Vultr IP ping 不通怎么办](https://www.vultr-cn.com/huanip/?f=gh-speed)。
 
 ### 测速要先注册 Vultr 吗？
 
-不用。测速域名是公开的，谁都能 ping、能下载测试文件，脚本也不需要账号。
+**不用。** 测速域名是公开的，谁都能 ping、能下载测试文件，脚本也不需要账号。
 
 ### 测完选哪个机房、开哪个方案？
 
-机房按宽带选，联通东京、电信硅谷、移动首尔；访客三家都有选东京。方案看[开头的三款对照](#vultr-在售方案和价格)：只测线路选 1 核 1 GB，建站选 1 核 2 GB；以后要更大的配置，在控制台里就能升级（只能升，不能降）。
+**机房按宽带选：联通东京、电信硅谷、移动首尔，访客三家都有选东京。** 方案看[开头的三款对照](#vultr-在售方案和价格)：拿不准就选性价比优先的 1 核 2 GB；只想先测线路选价格优先的 1 核 1 GB；几个网站、程序放一台选配置优先的 2 核 4 GB；以后要更大的配置，在控制台里就能升级（只能升，不能降）。
 
 ### ping 的延迟和打开网页的速度是一回事吗？
 
-不是。延迟决定点一下之后多久有反应，下载速度决定大文件、图片多快下完。两项都要看，所以脚本加了 `-d`：延迟差不多的机房，挑下载快的。
+**不是。** 延迟决定点一下之后多久有反应，下载速度决定大文件、图片多快下完。两项都要看，所以脚本加了 `-d`：延迟差不多的机房，挑下载快的。
 
 [回到在售方案和价格](#vultr-在售方案和价格)
